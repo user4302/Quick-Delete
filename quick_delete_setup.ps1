@@ -10,6 +10,7 @@ If (-NOT ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdent
 # Define source folder (current directory where the script is running)
 $sourcePath = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $quickDeletePs1 = Join-Path $sourcePath "quick_delete.ps1"
+$iconPath = Join-Path $sourcePath "icon.ico"  # Path to the icon file
 
 # Check if quick_delete.ps1 exists before trying to copy
 if (-Not (Test-Path $quickDeletePs1)) {
@@ -40,6 +41,9 @@ If (-not (Test-Path $regPath)) {
     New-Item -Path $regPath -Force | Out-Null
 }
 Set-ItemProperty -Path $regPath -Name '(default)' -Value "Quick Delete"
+
+# Set the icon for the context menu item
+Set-ItemProperty -Path $regPath -Name 'Icon' -Value $iconPath
 
 # Create command key and set the default value to run the PowerShell script from %PATH%
 If (-not (Test-Path $commandPath)) {
