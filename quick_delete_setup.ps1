@@ -45,7 +45,7 @@ Set-ItemProperty -Path $regPath -Name '(default)' -Value "Quick Delete"
 If (-not (Test-Path $commandPath)) {
     New-Item -Path $commandPath -Force | Out-Null
 }
-Set-ItemProperty -Path $commandPath -Name '(default)' -Value 'powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process PowerShell -ArgumentList ''-NoProfile -ExecutionPolicy Bypass -File ""quick_delete.ps1"" ""%1""'' -Verb RunAs"'
+Set-ItemProperty -Path $commandPath -Name '(default)' -Value 'powershell.exe -NoExit -NoProfile -ExecutionPolicy Bypass -File "D:\Projects\quick-delete\quick_delete.ps1" -folderPath "%V"'
 
 Write-Host "Quick Delete context menu entry created successfully."
 Pause
