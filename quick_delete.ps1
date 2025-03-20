@@ -27,7 +27,7 @@ $response = Read-Host "Are you sure you want to delete the folder '$folderPath'?
 if ($response -ne 'y') {
     Write-Host "Aborted."
     Stop-Transcript
-    Pause
+    Read-Host -Prompt "Press Enter to close..."
     exit
 }
 
@@ -52,4 +52,5 @@ try {
 # Stop logging
 Stop-Transcript
 
-Pause
+# Prompt to close the window
+Read-Host -Prompt "Press Enter to close..."
