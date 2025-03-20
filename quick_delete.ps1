@@ -34,20 +34,6 @@ if ($response -ne 'y') {
 # Print the folder path for debugging
 Write-Host "Attempting to delete folder: $folderPath"
 
-# Detect OS platform
-$platform = $PSVersionTable.OS
-
-if ($IsWindows -or $platform -like '*Windows*') {
-    Write-Host "Running on Windows platform..."
-} elseif ($platform -like '*Unix*' -or $platform -like '*Linux*' -or $platform -like '*Darwin*') {
-    Write-Host "Running on Unix-like platform..."
-} else {
-    Write-Host "Unsupported platform detected. Exiting."
-    Stop-Transcript
-    Pause
-    exit
-}
-
 # Change to root directory to avoid locking folder
 Set-Location /
 
