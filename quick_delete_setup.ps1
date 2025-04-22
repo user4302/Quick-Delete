@@ -19,10 +19,6 @@ if (-Not (Test-Path $quickDeletePs1)) {
     Exit
 }
 
-# (Optional) Copy quick_delete.ps1 to C:\Windows � still included here, but you can comment it out if not needed
-$destinationPath = "C:\Windows\quick_delete.ps1"
-Copy-Item -Path $quickDeletePs1 -Destination $destinationPath -Force
-
 # Add the script's directory to the user's PATH environment variable
 $currentPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if (-not ($currentPath -split ";" | Where-Object { $_ -eq $sourcePath })) {
